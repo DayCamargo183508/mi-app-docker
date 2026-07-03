@@ -8,8 +8,8 @@ WORKDIR /usr/src/app
 # Copiar archivos de configuración
 COPY package.json yarn.lock .yarnrc.yml ./
 
-# Instalar dependencias con Yarn (esto creará node_modules)
-RUN yarn install --immutable
+# Instalar dependencias con Yarn (permitiendo que se adapte el lockfile)
+RUN yarn install
 
 # Copiar el resto del proyecto
 COPY . .
